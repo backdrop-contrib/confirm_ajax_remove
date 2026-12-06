@@ -3,7 +3,14 @@ var carPendingButton = null;
 
 Backdrop.behaviors.carStartupCode = {
   attach: function (context) {
-    
+
+    // Set up the dialog and its event handlers once per page. Behaviors run
+    // again after every Ajax response (e.g. "Add another item"), and each run
+    // added another copy of the dialog and bound its buttons again.
+    if (!jQuery('body').once('confirm-ajax-remove').length) {
+      return;
+    }
+
     document.addEventListener('mousedown', carConfirmRemove, true);
     
     var car_dialog_title = Backdrop.settings.car_dialog_title;
@@ -39,7 +46,7 @@ Backdrop.behaviors.carStartupCode = {
     jQuery(document).on('click', '.car-rcm-confirm', function () {
       if (!carPendingButton) return;
       carbypass = true;
-      $('#car-remove-confirm-modal').fadeOut(150);
+      jQuery('#car-remove-confirm-modal').fadeOut(150);
       carPendingButton.dispatchEvent(new MouseEvent('mousedown', {
           bubbles: true,
           cancelable: true,
